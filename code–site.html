@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Автодетейлинг — Пример сайта</title>
+<style>
+:root {
+--bg: #f6f6f5;
+--surface: #ffffff;
+--surface-alt: #efeeec;
+--text: #181818;
+--muted: #5c5c5c;
+--border: #d8d6d2;
+--accent: #7a1e2c;
+--accent-hover: #621622;
+--accent-text: #ffffff;
+--max: 1120px;
+}
+
+* {
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+margin: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+font-size: 16px;
+line-height: 1.55;
+color: var(--text);
+background: var(--bg);
+overflow-x: hidden;
+}
+
+a {
+color: inherit;
+text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+font: inherit;
+color: inherit;
+}
+
+.container {
+max-width: var(--max);
+margin: 0 auto;
+padding: 0 20px;
+}
+
+header {
+position: sticky;
+top: 0;
+z-index: 20;
+background: var(--surface);
+border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+min-height: 68px;
+flex-wrap: wrap;
+}
+
+.brand {
+display: flex;
+align-items: baseline;
+gap: 10px;
+font-weight: 600;
+}
+
+.brand-tag {
+font-size: 12px;
+font-weight: 500;
+color: var(--muted);
+border: 1px solid var(--border);
+padding: 2px 8px;
+}
+
+nav {
+display: flex;
+align-items: center;
+gap: 18px;
+flex-wrap: wrap;
+font-size: 14px;
+color: var(--muted);
+}
+
+nav a:hover {
+color: var(--text);
+}
+
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+padding: 11px 18px;
+border: 1px solid var(--border);
+background: var(--surface);
+color: var(--text);
+cursor: pointer;
+font-weight: 500;
+transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+border-color: var(--text);
+}
+
+.btn-accent {
+background: var(--accent);
+border-color: var(--accent);
+color: var(--accent-text);
+}
+
+.btn-accent:hover {
+background: var(--accent-hover);
+border-color: var(--accent-hover);
+}
+
+section {
+padding: 56px 0;
+border-bottom: 1px solid var(--border);
+}
+
+.hero {
+background: var(--surface);
+padding: 56px 0;
+border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+display: grid;
+grid-template-columns: 1.4fr 0.9fr;
+gap: 32px;
+align-items: start;
+}
+
+.badge {
+display: inline-block;
+background: var(--accent);
+color: var(--accent-text);
+font-size: 12px;
+font-weight: 600;
+letter-spacing: 0.04em;
+text-transform: uppercase;
+padding: 4px 10px;
+margin-bottom: 16px;
+}
+
+h1 {
+margin: 0 0 14px;
+font-size: clamp(30px, 4.4vw, 46px);
+line-height: 1.12;
+letter-spacing: -0.02em;
+}
+
+h2 {
+margin: 0 0 10px;
+font-size: clamp(24px, 3vw, 32px);
+line-height: 1.2;
+letter-spacing: -0.015em;
+}
+
+.lead {
+margin: 0 0 24px;
+color: var(--muted);
+font-size: 17px;
+max-width: 62ch;
+}
+
+.actions {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+.facts {
+border: 1px solid var(--border);
+background: var(--bg);
+}
+
+.fact-row {
+display: flex;
+justify-content: space-between;
+gap: 16px;
+padding: 14px 16px;
+border-bottom: 1px solid var(--border);
+font-size: 14px;
+}
+
+.fact-row:last-child {
+border-bottom: 0;
+}
+
+.fact-label {
+color: var(--muted);
+}
+
+.fact-val {
+font-weight: 600;
+text-align: right;
+}
+
+.section-head {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+gap: 20px;
+flex-wrap: wrap;
+margin-bottom: 24px;
+}
+
+.tabs {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.tab {
+padding: 9px 14px;
+border: 1px solid var(--border);
+background: var(--surface);
+cursor: pointer;
+font-size: 14px;
+font-weight: 500;
+}
+
+.tab[aria-selected="true"] {
+background: var(--accent);
+border-color: var(--accent);
+color: var(--accent-text);
+}
+
+.price-table-wrap {
+background: var(--surface);
+border: 1px solid var(--border);
+overflow-x: auto;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+min-width: 620px;
+font-size: 14px;
+}
+
+th,
+td {
+padding: 14px 16px;
+border-bottom: 1px solid var(--border);
+text-align: left;
+vertical-align: top;
+}
+
+th {
+background: var(--surface-alt);
+font-weight: 600;
+color: var(--muted);
+}
+
+tr:last-child td {
+border-bottom: 0;
+}
+
+.calc-grid {
+display: grid;
+grid-template-columns: 1.2fr 0.8fr;
+gap: 24px;
+align-items: start;
+}
+
+.panel {
+background: var(--surface);
+border: 1px solid var(--border);
+padding: 22px;
+}
+
+.class-group {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 10px;
+margin: 12px 0 22px;
+}
+
+.class-btn {
+padding: 12px;
+border: 1px solid var(--border);
+background: var(--bg);
+cursor: pointer;
+text-align: left;
+font-size: 14px;
+}
+
+.class-btn[aria-pressed="true"] {
+background: var(--accent);
+border-color: var(--accent);
+color: var(--accent-text);
+}
+
+.service-list {
+display: grid;
+gap: 10px;
+}
+
+.service-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 14px;
+padding: 12px 14px;
+border: 1px solid var(--border);
+background: var(--bg);
+cursor: pointer;
+font-size: 14px;
+}
+
+.service-left {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.summary-total {
+border-top: 1px solid var(--border);
+border-bottom: 1px solid var(--border);
+padding: 16px 0;
+margin: 16px 0;
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+}
+
+.total-price {
+font-size: 26px;
+font-weight: 700;
+color: var(--accent);
+}
+
+.two-col {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 24px;
+}
+
+ol.steps {
+margin: 0;
+padding-left: 20px;
+display: grid;
+gap: 12px;
+}
+
+ul.limits {
+margin: 0;
+padding-left: 18px;
+display: grid;
+gap: 10px;
+color: var(--muted);
+}
+
+.faq-list {
+border: 1px solid var(--border);
+background: var(--surface);
+}
+
+details {
+border-bottom: 1px solid var(--border);
+padding: 16px 20px;
+}
+
+details:last-child {
+border-bottom: 0;
+}
+
+summary {
+cursor: pointer;
+font-weight: 600;
+list-style: none;
+}
+
+details p {
+margin: 10px 0 0;
+color: var(--muted);
+font-size: 15px;
+}
+
+.form-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+}
+
+.field {
+display: flex;
+flex-direction: column;
+gap: 6px;
+font-size: 14px;
+}
+
+.field.full {
+grid-column: 1 / -1;
+}
+
+input,
+textarea {
+padding: 11px 12px;
+border: 1px solid var(--border);
+background: var(--bg);
+width: 100%;
+}
+
+input:focus,
+textarea:focus {
+outline: 2px solid var(--accent);
+outline-offset: -1px;
+background: var(--surface);
+}
+
+.status {
+margin-top: 14px;
+padding: 12px 14px;
+border-left: 4px solid var(--accent);
+background: var(--surface-alt);
+font-size: 14px;
+display: none;
+}
+
+footer {
+background: var(--surface);
+padding: 32px 0;
+font-size: 14px;
+color: var(--muted);
+}
+
+.footer-grid {
+display: flex;
+justify-content: space-between;
+gap: 24px;
+flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+.hero-grid,
+.calc-grid,
+.two-col,
+.form-grid {
+grid-template-columns: 1fr;
+}
+
+.class-group {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="container header-inner">
+<div class="brand">
+<span>Автодетейлинг</span>
+<span class="brand-tag">Пример сайта</span>
+</div>
+<nav aria-label="Навигация">
+<a href="#prices">Прайс</a>
+<a href="#calc">Калькулятор</a>
+<a href="#process">Условия</a>
+<a href="#faq">FAQ</a>
+<a href="#booking" class="btn btn-accent">Записаться</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<span class="badge">Локальная студия • Пример для портфолио</span>
+<h1>Восстановление ЛКП, химчистка салона и защита кузова</h1>
+<p class="lead">
+Работаем по техкартам: измеряем толщину лака перед полировкой, фиксируем состояние кузова на фото при приёмке и заранее называем сроки.
+</p>
+<div class="actions">
+<a href="#calc" class="btn btn-accent">Рассчитать стоимость</a>
+<a href="#prices" class="btn">Смотреть прайс</a>
+</div>
+</div>
+
+<div class="facts">
+<div class="fact-row">
+<span class="fact-label">Полировка кузова</span>
+<span class="fact-val">от 1 дня (8–14 ч)</span>
+</div>
+<div class="fact-row">
+<span class="fact-label">Химчистка салона</span>
+<span class="fact-val">1 день + сушка</span>
+</div>
+<div class="fact-row">
+<span class="fact-label">Керамический состав</span>
+<span class="fact-val">гарантия до 24 мес.</span>
+</div>
+<div class="fact-row">
+<span class="fact-label">График</span>
+<span class="fact-val">Пн–Сб, 09:00–20:00</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="prices">
+<div class="container">
+<div class="section-head">
+<div>
+<h2>Прайс-лист (база — седан)</h2>
+<p class="lead" style="margin:0;">Итоговая цена зависит от класса кузова и степени загрязнения.</p>
+</div>
+<div class="tabs" role="tablist" aria-label="Категории услуг">
+<button class="tab" role="tab" aria-selected="true" data-tab="exterior">Экстерьер</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="interior">Интерьер</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="protection">Защита</button>
+</div>
+</div>
+
+<div class="price-table-wrap">
+<table>
+<thead>
+<tr>
+<th>Услуга</th>
+<th>Что входит</th>
+<th>Срок</th>
+<th>От</th>
+</tr>
+</thead>
+<tbody id="priceBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="calc">
+<div class="container">
+<div class="section-head">
+<div>
+<h2>Калькулятор стоимости</h2>
+<p class="lead" style="margin:0;">Выберите класс кузова и нужные работы, затем перенесите расчёт в форму записи.</p>
+</div>
+</div>
+
+<div class="calc-grid">
+<div class="panel">
+<strong>1. Класс кузова</strong>
+<div class="class-group" id="classGroup">
+<button type="button" class="class-btn" data-mult="1" aria-pressed="true">
+<div><strong>Седан</strong></div>
+<div style="font-size:12px;opacity:0.85;">Коэффициент 1.0</div>
+</button>
+<button type="button" class="class-btn" data-mult="1.2" aria-pressed="false">
+<div><strong>Кроссовер</strong></div>
+<div style="font-size:12px;opacity:0.85;">Коэффициент 1.2</div>
+</button>
+<button type="button" class="class-btn" data-mult="1.35" aria-pressed="false">
+<div><strong>Внедорожник</strong></div>
+<div style="font-size:12px;opacity:0.85;">Коэффициент 1.35</div>
+</button>
+</div>
+
+<strong>2. Услуги</strong>
+<div class="service-list" id="serviceList"></div>
+</div>
+
+<div class="panel">
+<strong>Предварительный расчёт</strong>
+<div id="selectedList" style="margin-top:12px;color:var(--muted);font-size:14px;">Ничего не выбрано</div>
+<div class="summary-total">
+<span>Ориентировочно</span>
+<span class="total-price" id="totalPrice">0 ₽</span>
+</div>
+<button type="button" id="transferBtn" class="btn btn-accent" style="width:100%;">
+Перенести в форму записи
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="process">
+<div class="container two-col">
+<div class="panel">
+<h2>Этапы работы</h2>
+<ol class="steps">
+<li><strong>Приёмка и акт:</strong> осмотр под лампами, замер ЛКП толщиномером, фиксация сколов.</li>
+<li><strong>Подготовка:</strong> двухфазная мойка, удаление битума, металлических вкраплений и глины.</li>
+<li><strong>Основной цикл:</strong> восстановительная или лёгкая полировка, химчистка или нанесение состава.</li>
+<li><strong>Выдача:</strong> контроль качества при дневном и искусственном свете, рекомендации по уходу.</li>
+</ol>
+</div>
+
+<div class="panel">
+<h2>Честные ограничения</h2>
+<ul class="limits">
+<li>Не убираем глубокие царапины до металла или грунта без окраски — их можно только частично сгладить.</li>
+<li>Не даём гарантию на сохранность покрытия при регулярных мойках жёсткими щётками.</li>
+<li>Стойкие запахи топлива или пролитых химикатов в ковролине могут потребовать повторного цикла.</li>
+<li>Точная смета фиксируется после осмотра автомобиля в боксе.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="container">
+<h2>Частые вопросы</h2>
+<div class="faq-list">
+<details open>
+<summary>Сколько времени автомобиль остаётся в студии?</summary>
+<p>Детейлинг-мойка занимает 2–3 часа, восстановительная полировка с керамикой — от 1 до 2 суток в зависимости от состояния лака.</p>
+</details>
+<details>
+<summary>Можно ли сделать только локальную полировку одной двери?</summary>
+<p>Да, но при наличии заметных голограмм на остальном кузове мы предупредим о разнице в блеске.</p>
+</details>
+<details>
+<summary>Нужно ли мыть машину перед приездом?</summary>
+<p>Нет, первичную мойку и подготовку мы выполняем сами по регламенту студии.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section id="booking">
+<div class="container">
+<div class="panel">
+<h2>Запись на осмотр или работу</h2>
+<p class="lead" style="margin-bottom:20px;">Оставьте контакт — администратор подтвердит свободное окно в боксе.</p>
+<form id="bookingForm" class="form-grid" novalidate>
+<label class="field">
+<span>Имя</span>
+<input type="text" name="name" required placeholder="Алексей" />
+</label>
+<label class="field">
+<span>Телефон или мессенджер</span>
+<input type="text" name="contact" required placeholder="+7 (900) 000-00-00" />
+</label>
+<label class="field">
+<span>Желаемая дата</span>
+<input type="date" name="date" required />
+</label>
+<label class="field">
+<span>Выбранные услуги и расчёт</span>
+<input type="text" id="bookingServices" name="services" placeholder="Например: Полировка кузова" />
+</label>
+<label class="field full">
+<span>Комментарий (марка, год, задачи)</span>
+<textarea name="notes" rows="3" placeholder="VW Tiguan, 2021 — убрать мелкие царапины, проверить салон"></textarea>
+</label>
+<div class="field full">
+<button type="submit" class="btn btn-accent">Отправить заявку</button>
+</div>
+</form>
+<div id="formStatus" class="status" role="status"></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container footer-grid">
+<div>
+<strong>Автодетейлинг</strong> — Пример сайта для портфолио<br />
+Адрес: ул. Примерная, 14, бокс 3 (заглушка)
+</div>
+<div>
+График: Пн–Сб, 09:00–20:00<br />
+Телефон: +7 (000) 000-00-00
+</div>
+</div>
+</footer>
+
+<script>
+const PRICES = {
+exterior: [
+{ name: "Детейлинг-мойка с консервацией", desc: "Двухфазная мойка, диски, арки, сушка тёплым воздухом, гидрофоб", time: "2.5 ч", price: 3200 },
+{ name: "Лёгкая полировка (anti-hologram)", desc: "Снятие лёгкой паутинки и окисления без агрессивного съёма лака", time: "6–8 ч", price: 14000 },
+{ name: "Глубокая восстановительная полировка", desc: "Многоэтапная коррекция ЛКП с замером толщины до и после", time: "12–16 ч", price: 24000 }
+ ],
+interior: [
+{ name: "Экспресс-уборка салона", desc: "Пылесос, протирка пластика и стёкол нейтральными составами", time: "1.5 ч", price: 2500 },
+{ name: "Полная химчистка салона", desc: "Сиденья, пол, потолок, багажник, уплотнители, паровая обработка", time: "10–12 ч", price: 13500 },
+{ name: "Уход за кожей салона", desc: "Очистка и нанесение матового защитного состава", time: "3 ч", price: 5500 }
+ ],
+protection: [
+{ name: "Твёрдый воск / силант", desc: "Базовый барьер на 2–3 месяца эксплуатации", time: "2 ч", price: 4500 },
+{ name: "Керамическое покрытие кузова", desc: "1–2 слоя состава, гидрофоб и защита от реагентов до 24 мес.", time: "8–12 ч", price: 22000 },
+{ name: "Антидождь на стёкла", desc: "Очистка и обработка лобового и передних боковых стёкол", time: "1 ч", price: 3000 }
+ ]
+};
+
+const CALC_SERVICES = [
+{ id: "wash", name: "Детейлинг-мойка", base: 3200 },
+{ id: "polish", name: "Восстановительная полировка", base: 24000 },
+{ id: "chem", name: "Полная химчистка салона", base: 13500 },
+{ id: "ceramic", name: "Керамическое покрытие", base: 22000 },
+{ id: "glass", name: "Антидождь на стёкла", base: 3000 }
+ ];
+
+const priceBody = document.getElementById("priceBody");
+const tabs = document.querySelectorAll(".tab");
+
+function renderPrices(category) {
+const rows = PRICES[category] || [];
+priceBody.innerHTML = rows.map(r => &lt;tr&gt; &lt;td&gt;&lt;strong&gt;${r.name}</strong></td>
+<td>${r.desc}&lt;/td&gt; &lt;td&gt;${r.time}</td>
+<td><strong>${r.price.toLocaleString("ru-RU")} ₽&lt;/strong&gt;&lt;/td&gt; &lt;/tr&gt;).join("");
+}
+
+tabs.forEach(tab => {
+tab.addEventListener("click", () => {
+tabs.forEach(t => t.setAttribute("aria-selected", "false"));
+tab.setAttribute("aria-selected", "true");
+renderPrices(tab.dataset.tab);
+});
+});
+renderPrices("exterior");
+
+let multiplier = 1;
+const selectedIds = new Set(["wash"]);
+const classButtons = document.querySelectorAll(".class-btn");
+const serviceList = document.getElementById("serviceList");
+const selectedList = document.getElementById("selectedList");
+const totalPriceEl = document.getElementById("totalPrice");
+
+function formatRub(val) {
+return Math.round(val).toLocaleString("ru-RU") + " ₽";
+}
+
+function renderCalc() {
+serviceList.innerHTML = CALC_SERVICES.map(s => {
+const checked = selectedIds.has(s.id) ? "checked" : "";
+const price = s.base * multiplier;
+return &lt;label class="service-item"&gt; &lt;span class="service-left"&gt; &lt;input type="checkbox" data-id="${s.id}" ${checked} /&gt; &lt;span&gt;${s.name}</span>
+</span>
+<strong>${formatRub(price)}&lt;/strong&gt; &lt;/label&gt;;
+}).join("");
+
+serviceList.querySelectorAll("input[type='checkbox']").forEach(cb => {
+cb.addEventListener("change", () => {
+if (cb.checked) selectedIds.add(cb.dataset.id);
+else selectedIds.delete(cb.dataset.id);
+updateSummary();
+});
+});
+
+updateSummary();
+}
+
+function getCurrentSummary() {
+const activeBtn = document.querySelector(".class-btn[aria-pressed='true']");
+const className = activeBtn ? activeBtn.querySelector("strong").textContent : "Седан";
+const items = CALC_SERVICES.filter(s => selectedIds.has(s.id));
+const total = items.reduce((sum, s) => sum + s.base * multiplier, 0);
+return { className, items, total };
+}
+
+function updateSummary() {
+const { items, total } = getCurrentSummary();
+if (!items.length) {
+selectedList.textContent = "Ничего не выбрано";
+} else {
+selectedList.innerHTML = items.map(i => <div&gt;• ${i.name} — ${formatRub(i.base * multiplier)}&lt;/div>).join("");
+}
+totalPriceEl.textContent = formatRub(total);
+}
+
+classButtons.forEach(btn => {
+btn.addEventListener("click", () => {
+classButtons.forEach(b => b.setAttribute("aria-pressed", "false"));
+btn.setAttribute("aria-pressed", "true");
+multiplier = Number(btn.dataset.mult);
+renderCalc();
+});
+});
+renderCalc();
+
+document.getElementById("transferBtn").addEventListener("click", () => {
+const { className, items, total } = getCurrentSummary();
+const names = items.map(i => i.name).join(", ");
+const field = document.getElementById("bookingServices");
+field.value = items.length
+? ${className}: ${names} (~${formatRub(total)}): ``${className}: осмотр и подбор услуг;
+document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+});
+
+const form = document.getElementById("bookingForm");
+const statusBox = document.getElementById("formStatus");
+
+form.addEventListener("submit", (e) => {
+e.preventDefault();
+const data = new FormData(form);
+const name = (data.get("name") || "").toString().trim();
+const contact = (data.get("contact") || "").toString().trim();
+const date = (data.get("date") || "").toString().trim();
+
+if (!name || !contact || !date) {
+statusBox.style.display = "block";
+statusBox.textContent = "Заполните имя, контакт и желаемую дату.";
+return;
+}
+
+statusBox.style.display = "block";
+statusBox.textContent = Заявка сформирована (демо-режим): ${name}, дата ${date}, контакт ${contact}. Для реальной отправки подключите форму к вашему обработчику.;
+});
+</script>
+</body>
+</html>
